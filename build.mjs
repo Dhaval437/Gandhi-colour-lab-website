@@ -48,7 +48,10 @@ function head(title, description, priorityImage = '', extraCss = '', theme = '#f
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="${theme}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<link rel="icon" href="media/emblem.webp"><link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" type="image/vnd.microsoft.icon" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 ${priorityImage ? '<link rel="preload" as="image" href="media/' + priorityImage + '">' : ''}
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="exhibition.css">${extraCss ? '<link rel="stylesheet" href="' + extraCss + '">' : ''}<link rel="stylesheet" href="editions.css"><link rel="stylesheet" href="archive-directory.css"><link rel="stylesheet" href="motion.css"><script src="site.js" defer></script></head><body>

@@ -1,20 +1,24 @@
 .gcl-ribbon-cover {
   --ribbon-stock: #f6efdc;
   --ribbon-ink: #173e35;
+  /* Match the centred, 1720px maximum shell used by the navigation and portfolio. */
+  --ribbon-margin: max(var(--page-gutter), calc((100% - 1720px) / 2));
+  --ribbon-padding: clamp(44px, 4.2vw, 76px);
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template: auto auto / 58% 42%;
+  grid-template-columns: var(--ribbon-margin) repeat(12, minmax(0, 1fr)) var(--ribbon-margin);
+  grid-template-rows: auto auto;
   align-content: space-between;
-  min-height: clamp(580px, 47vw, 810px);
+  min-height: clamp(532px, 44vw, 760px);
   overflow: hidden;
   background: var(--ribbon-stock);
   color: var(--ribbon-ink);
 }
 .gcl-ribbon-title {
-  grid-area: 1 / 1;
+  grid-area: 1 / 2 / 2 / 9;
   z-index: 1;
-  padding: clamp(40px, 4.7vw, 83px) 0 0 clamp(30px, 6.2vw, 118px);
+  padding-block-start: var(--ribbon-padding);
 }
 .gcl-ribbon-origin {
   margin: 0 0 clamp(16px, 1.6vw, 27px);
@@ -30,12 +34,10 @@
 }
 .gcl-ribbon-cover h1 em { display: block; margin-top: .07em; font-weight: inherit; }
 .gcl-ribbon-copy {
-  grid-area: 2 / 2;
+  grid-area: 2 / 10 / 3 / 14;
   z-index: 1;
   align-self: end;
-  justify-self: end;
-  width: min(100%, 530px);
-  padding: 0 clamp(25px, 5.5vw, 105px) clamp(44px, 5.7vw, 104px) 20px;
+  padding-block-end: var(--ribbon-padding);
 }
 .gcl-ribbon-copy p {
   max-width: 34ch;
@@ -43,7 +45,7 @@
   font: 470 clamp(1.02rem, 1.28vw, 1.34rem)/1.43 var(--sans);
   letter-spacing: -.012em;
 }
-.gcl-ribbon-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 17px; }
+.gcl-ribbon-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px clamp(12px, 1.4vw, 22px); margin-top: 17px; }
 .gcl-ribbon-actions a { display: inline-flex; align-items: center; min-height: 46px; font: 650 .95rem/1.28 var(--sans); }
 .gcl-ribbon-work { gap: 12px; padding: 10px 16px; color: #fff9e9; background: var(--ribbon-ink); }
 .gcl-ribbon-work span { font-size: 1.15em; }
@@ -54,9 +56,9 @@
 
 /* Two tangent quarter-turns carry the same ink tracks from one sheet edge to the other. */
 .gcl-ribbon-art {
-  --bend: clamp(173px, 21vw, 400px);
-  --elbow: 41%;
-  --axis: 51%;
+  --bend: clamp(180px, 19vw, 325px);
+  --elbow: calc(50% - min(10vw, 180px));
+  --axis: 50%;
   --tracks: transparent 0 32%, #167563 32% 41%, transparent 41% 42.3%,
     #5bb6ac 42.3% 47.3%, transparent 47.3% 48.6%, #529c93 48.6% 52.8%,
     transparent 52.8% 54.1%, #f2b836 54.1% 64%, transparent 64% 65.3%,
@@ -88,28 +90,42 @@
   right: 0;
   background: linear-gradient(to top, var(--counter));
 }
-@media (max-width: 840px) {
-  .gcl-ribbon-cover { grid-template: auto auto auto / 100%; align-content: start; min-height: 0; }
-  .gcl-ribbon-title { grid-area: 1 / 1; padding: 33px clamp(22px, 5.9vw, 48px) 0; }
-  .gcl-ribbon-cover h1 { font-size: clamp(70px, 13vw, 104px); }
-  .gcl-ribbon-origin { margin-bottom: 14px; }
+@media (max-width: 1050px) {
+  .gcl-ribbon-cover {
+    align-content: start;
+    min-height: 0;
+    padding-block: clamp(32px, 4.7vw, 48px) clamp(24px, 3vw, 32px);
+  }
+  .gcl-ribbon-title { grid-area: 1 / 2 / 2 / 8; padding: 0; }
+  .gcl-ribbon-cover h1 { font-size: clamp(76px, 11.5vw, 118px); }
+  .gcl-ribbon-origin { margin-bottom: clamp(16px, 2.4vw, 24px); }
+  .gcl-ribbon-copy { grid-area: 1 / 8 / 2 / 14; padding: 0; }
+  .gcl-ribbon-actions { gap: 4px 16px; margin-top: 14px; }
   .gcl-ribbon-art {
-    --bend: clamp(72px, 18vw, 122px);
-    --elbow: 39%;
-    --axis: 50%;
+    --bend: clamp(73px, 14vw, 145px);
+    --elbow: 40%;
     position: relative;
-    grid-area: 2 / 1;
-    height: calc(var(--bend) * 2 + 1px);
-    margin: 8px 0 5px;
+    grid-area: 2 / 1 / 3 / -1;
+    height: calc(var(--bend) * 2);
+    margin-block-start: clamp(28px, 4vw, 44px);
   }
-  .gcl-ribbon-copy {
-    grid-area: 3 / 1;
-    justify-self: start;
-    width: 100%;
-    padding: 0 clamp(22px, 5.9vw, 48px) 28px;
-  }
-  .gcl-ribbon-copy p { max-width: 42ch; }
-  .gcl-ribbon-actions { margin-top: 10px; gap: 2px 18px; }
+}
+@media (max-width: 740px) {
+  .gcl-ribbon-cover { grid-template-rows: auto auto auto; }
+  .gcl-ribbon-title { grid-column: 2 / -2; }
+  .gcl-ribbon-cover h1 { font-size: clamp(72px, 15vw, 100px); }
+  .gcl-ribbon-art { --bend: clamp(66px, 16vw, 102px); margin-block: 30px 23px; }
+  .gcl-ribbon-copy { grid-area: 3 / 2 / 4 / -2; }
+  .gcl-ribbon-copy p { max-width: 40ch; }
+  .gcl-ribbon-actions { margin-top: 12px; }
+}
+@media (max-width: 374px) {
+  .gcl-ribbon-actions { gap: 4px 12px; }
+  .gcl-ribbon-actions a { font-size: .9rem; }
+  .gcl-ribbon-work { gap: 6px; padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .site-header.cover-header .header-inner { width: calc(100% - 2 * var(--page-gutter)); }
 }
 
 /* Ink advances across the straight runs and sweeps radially around each bend. */

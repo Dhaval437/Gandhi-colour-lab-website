@@ -8,7 +8,7 @@ const siteOrigin = 'https://gandhi-colour-lab.swidin-raman-8728.chatgpt.site';
 const brochureName = 'gandhi-colour-lab-brochure.pdf';
 const types = {
   '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
+  '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/vnd.microsoft.icon', '.mp4': 'video/mp4', '.woff2': 'font/woff2',
   '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
 };
 
@@ -53,7 +53,8 @@ export function buildSiteWorker(renderedPages, pagePolicy, textNames) {
     type: types[extname(name)], body: readFileSync(join(output, name), 'utf8'),
   }]));
   const files = {};
-  const sources = [...listFiles(join(output, 'media')), ...listFiles(join(output, 'fonts')), join(output, brochureName)];
+  const rootAssets = [brochureName, 'favicon.ico', 'favicon-48.png', 'apple-touch-icon.png'];
+  const sources = [...listFiles(join(output, 'media')), ...listFiles(join(output, 'fonts')), ...rootAssets.map(name => join(output, name))];
   for (const source of sources) {
     const name = relative(output, source).split(sep).join('/');
     const type = types[extname(name)];
