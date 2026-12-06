@@ -1,0 +1,48 @@
+.archive-feature .field-story-copy h2 {font-size:clamp(3.7rem,6.2vw,7.4rem)}
+.archive-feature .field-story-copy > p:not(.eyebrow) {margin-block:16px}
+.archive-feature .field-story-copy .text-link {margin-top:8px}
+.archive-feature figure img {aspect-ratio:auto}
+.journal-section {padding-bottom:clamp(55px,6vw,110px)}
+.journal-plates {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,86px) clamp(24px,4vw,70px);align-items:start}
+.journal-plate {min-width:0;border-top:1px solid var(--line);padding-top:20px;scroll-margin-top:20px}
+.journal-plate img {display:block;width:100%;height:auto}
+.journal-plate figure {min-width:0}
+.journal-plate-copy {padding-top:18px}
+.journal-plate h3 {font:400 clamp(2.3rem,3.4vw,4.2rem)/1.04 var(--serif);letter-spacing:-.035em;margin:10px 0 16px}
+.journal-plate-copy > p:not(.eyebrow) {color:var(--muted);max-width:55ch;margin:10px 0}
+.journal-plate-copy .text-link {margin-top:10px}
+.journal-plate#devotional-panel {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);grid-column:1/-1;align-items:center}
+.journal-plate#devotional-panel .journal-plate-copy {max-width:41rem}
+.directory-heading,.people-split {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(25px,8vw,120px);align-items:end}
+.directory-heading .eyebrow {margin-bottom:15px}
+.directory-heading > p,.people-intro p {font-size:clamp(1rem,1.25vw,1.3rem);max-width:41ch;color:var(--muted)}
+.archive-index {border-top:1px solid var(--line)}
+.project-directory {display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(25px,4vw,76px)}
+.index-entry {min-width:0;border-top:1px solid var(--line)}
+.project-directory .index-entry > a {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:104px;padding:18px 1px}
+.index-entry h3 {font:400 clamp(1.7rem,2.35vw,2.9rem)/1.09 var(--serif);letter-spacing:-.03em;margin-top:4px}
+.index-entry .card-type {font-size:.765rem}
+.index-action {font:550 .82rem/1.2 var(--sans);color:var(--green);white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.index-entry a:hover .index-action {color:var(--pink)}
+.related-work {margin-block-start:clamp(40px,6vw,100px)}
+.text-study {display:block}
+.text-study .project-story-notes {display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,6vw,100px)}
+.home-people {background:var(--paper)}
+.people-split {align-items:center}
+.people-split h2 {font:400 clamp(4rem,7vw,8rem)/.96 var(--serif);letter-spacing:-.05em;margin-top:18px}
+.people-split h2 em {color:var(--green)}
+.people-intro a {margin:20px 22px 0 0}
+.home-work .work-card:first-child img {object-position:center 47%}
+.home-work .work-card:nth-child(2) img {object-position:50% 46%}
+.home-work .work-card:last-child img {object-position:center 50%}
+@media(max-width:720px){
+ .directory-heading,.people-split {grid-template-columns:1fr;gap:20px}
+ .journal-plates {grid-template-columns:1fr}
+ .journal-plate#devotional-panel {display:block}
+ .project-directory {grid-template-columns:1fr}
+ .project-directory .index-entry > a {min-height:84px}
+ .text-study .project-story-notes {grid-template-columns:1fr;gap:12px}
+ .related-work .related-header {display:block}
+ .people-split h2 {font-size:clamp(3.7rem,12vw,5rem)}
+}
+
