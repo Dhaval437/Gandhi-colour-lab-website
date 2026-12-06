@@ -2,12 +2,13 @@ import { copyFileSync, cpSync, existsSync, readFileSync, realpathSync, rmSync, w
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { framePolicy } from './site-response.mjs';
-import './build.mjs';
+import { shareImage } from './build.mjs';
 
 const root = realpathSync(fileURLToPath(new URL('./', import.meta.url)));
 const dist = join(root, 'dist');
 const output = join(root, 'pages-dist');
 const origin = 'https://gandhicolourlab.com';
+const customShareImage = new URL(shareImage.pathname, origin);
 
 // This directory is generated afresh so retired assets never reach the next deployment.
 if (existsSync(output)) {
@@ -29,7 +30,7 @@ const customSitemap = sitemap.replace(/<loc>([^<]+)<\/loc>/g, (_, address) => {
     stylesAndScripts.add(name);
   }
   const pageInfo = `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">`;
-  writeFileSync(join(output, file), html.replace('</head>', pageInfo + '</head>'));
+  writeFileSync(join(output, file), html.replaceAll(shareImage.href, customShareImage.href).replace('</head>', pageInfo + '</head>'));
   return `<loc>${canonical}</loc>`;
 });
 for (const name of stylesAndScripts) copyFileSync(join(dist, name), join(output, name));

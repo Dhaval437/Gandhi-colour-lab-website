@@ -13,6 +13,7 @@ import { injectResponsiveImages } from './responsive-images.mjs';
 import { buildSiteWorker } from './build-site-worker.mjs';
 
 const media = 'media/';
+export const shareImage = new URL('/media/gandhi-colour-lab-share.png', 'https://gandhi-colour-lab.swidin-raman-8728.chatgpt.site');
 const projects = [...fieldProjects, ...studioProjects, ...archiveProjects];
 const directory = [...journalItems.map(p => ({...p, url: 'work.html#' + p.id})), homeDisplay, ...serviceExamples, ...projects];
 const briefPresets = [...directory.map(({name, service}) => ({name, service})), cardEnquiry];
@@ -48,6 +49,9 @@ function head(title, description, priorityImage = '', extraCss = '', theme = '#f
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="${theme}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${shareImage.href}"><meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Gandhi Colour Lab’s magenta G and flower emblem above the studio name on white.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${shareImage.href}"><meta name="twitter:image:alt" content="Gandhi Colour Lab logo on white">
 <link rel="icon" href="favicon.ico" type="image/vnd.microsoft.icon" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
