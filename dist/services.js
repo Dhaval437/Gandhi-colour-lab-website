@@ -2,6 +2,7 @@
   const search = document.querySelector('#service-search');
   const rows = [...document.querySelectorAll('.sv-directory details')];
   const count = document.querySelector('#service-count');
+  const clear = document.querySelector('#clear-service-search');
   const empty = document.querySelector('#service-empty');
   if (!search || !rows.length) return;
 
@@ -20,11 +21,17 @@
       if (match) matches += 1;
     });
     if (!words.length) previouslyOpen = null;
+    clear.hidden = !search.value;
     empty.hidden = matches !== 0;
-    count.textContent = words.length ? matches + (matches === 1 ? ' service group found.' : ' service groups found.') : '';
+    count.textContent = words.length ? matches + (matches === 1 ? ' matching service.' : ' matching services.') : '';
   }
 
   search.addEventListener('input', filterRows);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    filterRows();
+    search.focus();
+  });
   document.querySelector('#service-search-field').hidden = false;
   filterRows();
 })();

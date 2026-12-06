@@ -1,0 +1,150 @@
+.gcl-ribbon-cover {
+  --ribbon-stock: #f6efdc;
+  --ribbon-ink: #173e35;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: auto auto / 58% 42%;
+  align-content: space-between;
+  min-height: clamp(580px, 47vw, 810px);
+  overflow: hidden;
+  background: var(--ribbon-stock);
+  color: var(--ribbon-ink);
+}
+.gcl-ribbon-title {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: clamp(40px, 4.7vw, 83px) 0 0 clamp(30px, 6.2vw, 118px);
+}
+.gcl-ribbon-origin {
+  margin: 0 0 clamp(16px, 1.6vw, 27px);
+  font: 650 clamp(.72rem, .8vw, .88rem)/1.35 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.gcl-ribbon-origin span { padding: 0 .35em; }
+.gcl-ribbon-cover h1 {
+  margin: 0;
+  font: 400 clamp(96px, 9.7vw, 183px)/.78 var(--serif);
+  letter-spacing: -.056em;
+}
+.gcl-ribbon-cover h1 em { display: block; margin-top: .07em; font-weight: inherit; }
+.gcl-ribbon-copy {
+  grid-area: 2 / 2;
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 530px);
+  padding: 0 clamp(25px, 5.5vw, 105px) clamp(44px, 5.7vw, 104px) 20px;
+}
+.gcl-ribbon-copy p {
+  max-width: 34ch;
+  margin: 0;
+  font: 470 clamp(1.02rem, 1.28vw, 1.34rem)/1.43 var(--sans);
+  letter-spacing: -.012em;
+}
+.gcl-ribbon-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 17px; }
+.gcl-ribbon-actions a { display: inline-flex; align-items: center; min-height: 46px; font: 650 .95rem/1.28 var(--sans); }
+.gcl-ribbon-work { gap: 12px; padding: 10px 16px; color: #fff9e9; background: var(--ribbon-ink); }
+.gcl-ribbon-work span { font-size: 1.15em; }
+.gcl-ribbon-enquire { color: var(--ribbon-ink); text-decoration: underline; text-underline-offset: 4px; }
+.gcl-ribbon-work:hover { background: #285e49; }
+.gcl-ribbon-enquire:hover { color: #953957; }
+.gcl-ribbon-actions a:focus-visible { outline: 3px solid #9e2d55; outline-offset: 4px; }
+
+/* Two tangent quarter-turns carry the same ink tracks from one sheet edge to the other. */
+.gcl-ribbon-art {
+  --bend: clamp(173px, 21vw, 400px);
+  --elbow: 41%;
+  --axis: 51%;
+  --tracks: transparent 0 32%, #167563 32% 41%, transparent 41% 42.3%,
+    #5bb6ac 42.3% 47.3%, transparent 47.3% 48.6%, #529c93 48.6% 52.8%,
+    transparent 52.8% 54.1%, #f2b836 54.1% 64%, transparent 64% 65.3%,
+    #e87535 65.3% 69.8%, transparent 69.8% 71.1%, #d54c74 71.1% 82.8%,
+    transparent 82.8% 84.1%, #ae3a69 84.1% 88%, transparent 88% 89.3%,
+    #193f36 89.3% 95.5%, transparent 95.5% 96.8%, #193f36 96.8% 100%, transparent 100%;
+  --counter: transparent 0 32%, #193f36 32% 35.2%, transparent 35.2% 36.5%,
+    #193f36 36.5% 42.7%, transparent 42.7% 44%, #ae3a69 44% 47.9%,
+    transparent 47.9% 49.2%, #d54c74 49.2% 60.9%, transparent 60.9% 62.2%,
+    #e87535 62.2% 66.7%, transparent 66.7% 68%, #f2b836 68% 77.9%,
+    transparent 77.9% 79.2%, #529c93 79.2% 83.4%, transparent 83.4% 84.7%,
+    #5bb6ac 84.7% 89.7%, transparent 89.7% 91%, #167563 91% 100%, transparent 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gcl-ribbon-art span { position: absolute; height: var(--bend); }
+.gcl-ribbon-start { inset: var(--axis) auto auto 0; width: calc(var(--elbow) + .5px); background: linear-gradient(to bottom, var(--tracks)); }
+.gcl-ribbon-low { top: var(--axis); left: var(--elbow); width: var(--bend); background: radial-gradient(circle var(--bend) at left top, var(--tracks)); }
+.gcl-ribbon-high {
+  top: calc(var(--axis) - var(--bend));
+  left: calc(var(--elbow) + var(--bend) * .32);
+  width: var(--bend);
+  background: radial-gradient(circle var(--bend) at right bottom, var(--counter));
+}
+.gcl-ribbon-end {
+  top: calc(var(--axis) - var(--bend));
+  left: calc(var(--elbow) + var(--bend) * 1.32 - .5px);
+  right: 0;
+  background: linear-gradient(to top, var(--counter));
+}
+@media (max-width: 840px) {
+  .gcl-ribbon-cover { grid-template: auto auto auto / 100%; align-content: start; min-height: 0; }
+  .gcl-ribbon-title { grid-area: 1 / 1; padding: 33px clamp(22px, 5.9vw, 48px) 0; }
+  .gcl-ribbon-cover h1 { font-size: clamp(70px, 13vw, 104px); }
+  .gcl-ribbon-origin { margin-bottom: 14px; }
+  .gcl-ribbon-art {
+    --bend: clamp(72px, 18vw, 122px);
+    --elbow: 39%;
+    --axis: 50%;
+    position: relative;
+    grid-area: 2 / 1;
+    height: calc(var(--bend) * 2 + 1px);
+    margin: 8px 0 5px;
+  }
+  .gcl-ribbon-copy {
+    grid-area: 3 / 1;
+    justify-self: start;
+    width: 100%;
+    padding: 0 clamp(22px, 5.9vw, 48px) 28px;
+  }
+  .gcl-ribbon-copy p { max-width: 42ch; }
+  .gcl-ribbon-actions { margin-top: 10px; gap: 2px 18px; }
+}
+
+/* Ink advances across the straight runs and sweeps radially around each bend. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (clip-path: polygon(0 0, 0 100%, 100% 0)) {
+    .gcl-ribbon-start {
+      animation: ribbon-feed 350ms cubic-bezier(.4, 0, .8, .8) backwards;
+    }
+    .gcl-ribbon-low {
+      animation: ribbon-first-turn 210ms linear 350ms backwards;
+    }
+    .gcl-ribbon-high {
+      animation: ribbon-second-turn 210ms linear 560ms backwards;
+    }
+    .gcl-ribbon-end {
+      animation: ribbon-feed 310ms cubic-bezier(.2, .2, .45, 1) 770ms backwards;
+    }
+
+    @keyframes ribbon-feed {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes ribbon-first-turn {
+      0% { clip-path: polygon(0 0, 0 100%, 0 100%, 0 100%); }
+      25% { clip-path: polygon(0 0, 0 100%, 41.42% 100%, 41.42% 100%); }
+      50% { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 100%); }
+      75% { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 41.42%); }
+      100% { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0); }
+    }
+    @keyframes ribbon-second-turn {
+      0% { clip-path: polygon(100% 100%, 0 100%, 0 100%, 0 100%); }
+      25% { clip-path: polygon(100% 100%, 0 100%, 0 58.58%, 0 58.58%); }
+      50% { clip-path: polygon(100% 100%, 0 100%, 0 0, 0 0); }
+      75% { clip-path: polygon(100% 100%, 0 100%, 0 0, 58.58% 0); }
+      100% { clip-path: polygon(100% 100%, 0 100%, 0 0, 100% 0); }
+    }
+  }
+}

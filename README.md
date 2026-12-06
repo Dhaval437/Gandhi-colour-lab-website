@@ -33,6 +33,7 @@ If your system uses a different name for Python 3, replace `python` with `py -3`
 
 | To change | Edit |
 | --- | --- |
+| Ribbon Press homepage and its one-time ink animation | [Homepage opening](exhibition.mjs) and [ribbon stylesheet](dist/ribbon-press.css). Visitors who prefer reduced motion see the finished artwork immediately. |
 | Service directory entries | [services.html](services.html) in the repository root |
 | Services page layout and AI workflow example | [services-page.mjs](services-page.mjs) |
 | Studio story, leadership and industrial relationships | [editorial-pages.mjs](editorial-pages.mjs) |
@@ -45,4 +46,6 @@ After editing, run the build from the repository root using Node.js. The build u
 node build.mjs
 ```
 
-Refresh the local preview to see the result. When adding photographs, you can generate smaller mobile versions with `python prepare-images.py` before building. This optional image step uses Pillow. To deploy to a static web host, use `dist/` as the publish directory.
+Refresh the local preview to see the result. When adding photographs, you can generate smaller mobile versions with `python prepare-images.py` before building. This optional image step uses Pillow.
+
+For a static host, publish the top-level files in `dist/` together with `dist/media/` and `dist/fonts/`. The build also generates a Worker entry point in `dist/server/` and its assets in `dist/client/` for the hosted site.

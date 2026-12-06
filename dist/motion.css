@@ -98,3 +98,34 @@ html {
     translate: 0 0;
   }
 }
+
+/* Opening and scroll transitions always begin with readable, visible content. */
+@media (prefers-reduced-motion: no-preference) {
+  .cover-heading { animation: cover-heading-in 640ms cubic-bezier(.18,.72,.24,1); }
+  .cover-feature img { animation: cover-photo-in 950ms cubic-bezier(.18,.72,.24,1); }
+  .home-entry { animation: home-section-in 600ms cubic-bezier(.15,.72,.22,1); }
+  .cover-primary, .cover-secondary { transition: background-color 160ms ease, text-decoration-color 160ms ease; }
+  @supports (animation-timeline: scroll()) {
+    .cover-header::after {
+      content: ''; position: absolute; bottom: -1px; inset-inline: 0; height: 2px;
+      pointer-events: none; background: #c9df88; transform-origin: left;
+      animation: home-reading-progress linear both; animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes cover-heading-in {
+  from { transform: translateY(9px); opacity: .78; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes cover-photo-in {
+  from { transform: scale(1.025); opacity: .88; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes home-section-in {
+  from { translate: 0 14px; opacity: .76; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes home-reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

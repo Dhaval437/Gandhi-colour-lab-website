@@ -1,18 +1,34 @@
 const photo = (file, alt, attributes = '') => `<img src="media/${file}.webp" alt="${alt}" loading="lazy" decoding="async" ${attributes}>`;
 const link = (id, label) => `<a class="text-link" href="work-${id}.html">${label}</a>`;
 const label = text => `<p class="eyebrow"><span class="rule"></span>${text}</p>`;
+export const cardEnquiry = { name: 'Printed card samples', service: 'Commercial printing' };
 
 export function homeOpening() {
-  return `<section class="opening" aria-labelledby="home-title">
-    <div class="opening-photo"><img src="media/workshop-reflective-cutter.webp" width="1920" height="1200" alt="The cutting head over reflective film, with Gandhi Colour Lab’s name visible on the machine rail." fetchpriority="high"></div>
-    <div class="shell opening-inner"><div class="opening-copy">
-      ${label('Phaltan, Maharashtra <span class="opening-separator">/</span> Since 1998')}
-      <h1 id="home-title">Gandhi <br><em>Colour Lab</em></h1>
-      <p>Photographic printing, signage and custom fabrication. Our work ranges from a single framed photograph to graphics that wrap an entire factory wall.</p>
-      <div class="opening-actions"><a class="button" href="work.html">Explore our work</a><a class="text-link" href="services.html">Studio services</a></div>
-    </div><a class="opening-caption" href="studio.html"><span>Inside our Phaltan workshop</span><strong>Cutting reflective film</strong></a></div>
-  </section>
-  <nav class="chapter-rail" aria-label="On this page"><div class="shell"><span>Explore the studio</span><a href="#selected">Selected work</a><a href="#field">In the field</a><a href="#materials">Materials</a><a href="#digital">Digital services</a><a href="#people">Our people</a></div></nav>`;
+  const chapters = [['selected', 'Selected work'], ['services', 'Services'], ['people', 'Our studio'], ['enquire', 'Enquire']];
+  const chapterLinks = chapters.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('');
+  return `<section class="gcl-ribbon-cover" aria-labelledby="home-title">
+  <div class="gcl-ribbon-title">
+    <p class="gcl-ribbon-origin">Phaltan, Maharashtra <span aria-hidden="true">·</span> Since 1998</p>
+    <h1 id="home-title">Gandhi <em>Colour Lab</em></h1>
+  </div>
+  <div class="gcl-ribbon-art" aria-hidden="true">
+    <span class="gcl-ribbon-start"></span>
+    <span class="gcl-ribbon-low"></span>
+    <span class="gcl-ribbon-high"></span>
+    <span class="gcl-ribbon-end"></span>
+  </div>
+  <div class="gcl-ribbon-copy">
+    <p>From a paper invitation to a shopfront sign, we design and make work for people and businesses in Phaltan.</p>
+    <div class="gcl-ribbon-actions">
+      <a class="gcl-ribbon-work" href="work.html#all-projects">Explore our work <span aria-hidden="true">↗</span></a>
+      <a class="gcl-ribbon-enquire" href="contact.html">Start an enquiry</a>
+    </div>
+  </div>
+</section>
+  <nav class="chapter-rail" aria-label="On this page"><div class="shell">
+    <div class="cover-chapters"><span>On this page</span>${chapterLinks}</div>
+    <details class="cover-jump"><summary>Jump to a section</summary><div>${chapterLinks}</div></details>
+  </div></nav>`;
 }
 
 export function letteringChapter() {
@@ -106,7 +122,7 @@ export function enquiryGuide(){
 }
 
 export function visitChapter(map) {
-  return `<section class="visit-edition x-section" aria-labelledby="visit-title"><div class="shell visit-layout">
+  return `<section id="visit-studio" class="visit-edition x-section" aria-labelledby="visit-title"><div class="shell visit-layout">
     <div class="visit-heading">${label('Visit in person')}<h2 id="visit-title">Meet us <em>in Phaltan.</em></h2></div>
     <div class="visit-address"><address><strong>Gandhi Colour Lab</strong><span>Shree Complex, Narali Baug</span><span>Phaltan, Dist. Satara, Maharashtra</span><span class="visit-postcode"><small>PIN code</small><span>415523</span></span></address>
     <a class="text-link" href="${map}" target="_blank" rel="noopener noreferrer">Open directions in Google Maps</a></div>

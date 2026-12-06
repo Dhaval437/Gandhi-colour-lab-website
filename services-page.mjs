@@ -9,14 +9,28 @@ function directoryLinks(rows) {
 
 export function servicesPage(serviceRows) {
   return `<main id="main" class="sv-page">
-    <section class="shell sv-mast" aria-labelledby="services-title">
-      <div><p class="eyebrow"><span class="rule"></span>Gandhi Colour Lab</p>
-        <h1 id="services-title">Studio <em>services.</em></h1></div>
-      <div class="sv-intro"><p>Print a photograph, shape a material or rethink a task at work. Our Phaltan studio takes on custom projects for individuals, businesses and institutions.</p>
-        <a class="text-link" href="#directory">Explore the service directory</a></div>
-    </section>
-    <nav class="shell sv-jumps" aria-label="On this services page">
-      <a href="#photo-print">Photographs &amp; prints</a><a href="#materials">Materials &amp; finishes</a><a href="#three-d">3D printing</a><a href="#ai">AI workflow automation</a><a href="#directory">Service directory</a>
+    <section id="directory" class="sv-directory" aria-labelledby="services-title"><div class="shell sv-dir-layout">
+      <div class="sv-dir-intro">
+        <p class="eyebrow"><span class="rule"></span>Service directory</p>
+        <h1 id="services-title">Studio <em>services.</em></h1>
+        <p>Our Phaltan studio makes photographic prints, signs and custom objects, and designs AI workflows for businesses. Choose a service to explore the options and start a brief.</p>
+        <a class="sv-brochure" href="gandhi-colour-lab-brochure.pdf" download>
+          <img src="media/studio-brochure-cover.webp" width="240" height="339" alt="">
+          <span><strong>Studio brochure</strong><small>Download PDF · 6.5 MB</small></span>
+        </a>
+      </div>
+      <div class="sv-dir-list">
+        <div id="service-search-field" class="sv-search" hidden>
+          <label for="service-search">Find a service</label>
+          <div class="sv-input-wrap"><span aria-hidden="true"></span><input id="service-search" type="search" placeholder="Try framing, vinyl or automation" autocomplete="off"><button id="clear-service-search" type="button" hidden>Clear</button></div>
+          <p id="service-count" role="status"></p>
+        </div>
+        ${directoryLinks(serviceRows)}
+        <p id="service-empty" hidden>Try a material, a product or a shorter search term.</p>
+      </div>
+    </div></section>
+    <nav class="shell sv-jumps" aria-label="Service guides">
+      <strong>Service guides</strong><a href="#photo-print">Photographs &amp; prints</a><a href="#materials">Materials &amp; finishes</a><a href="#three-d">3D printing</a><a href="#ai">AI workflow automation</a>
     </nav>
     <section id="photo-print" class="sv-print-chapter"><div class="shell sv-print-grid">
       <div class="sv-print-text"><p class="eyebrow"><span class="rule"></span>Photography &amp; fine art</p>
@@ -86,22 +100,6 @@ export function servicesPage(serviceRows) {
         </dl>
       </div>
       <div class="sv-ai-scope"><h3>Plan a first workflow</h3><div><p>Pick one task and bring a sample with fictional details. Together we’ll map the tools you use, agree what the output should look like and decide who signs it off. That gives us a scope for a small pilot your team can test.</p><a class="text-link" href="${enquiry('AI for organisations')}">Enquire about automation</a></div></div>
-    </div></section>
-    <section id="directory" class="sv-directory" aria-labelledby="directory-title"><div class="shell sv-dir-layout">
-      <div class="sv-dir-intro">
-        <h2 id="directory-title">Service <em>directory.</em></h2>
-        <p>Find a print process, a finishing option or a digital service for your project.</p>
-        <a class="text-link" href="gandhi-colour-lab-brochure.pdf" download>Download the brochure <small>PDF · 6.5 MB</small></a>
-      </div>
-      <div class="sv-dir-list">
-        <div id="service-search-field" class="sv-search" hidden>
-          <label for="service-search">Search services</label>
-          <div class="sv-input-wrap"><span aria-hidden="true"></span><input id="service-search" type="search" placeholder="Try framing, vinyl or automation" autocomplete="off"></div>
-          <p id="service-count" class="sr-only" aria-live="polite"></p>
-        </div>
-        ${directoryLinks(serviceRows)}
-        <p id="service-empty" hidden>No services match that search. Try a material or a shorter term.</p>
-      </div>
     </div></section>
     <script src="services.js" defer></script>
   </main>`;

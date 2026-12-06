@@ -41,7 +41,9 @@ const mobileColumn = '(max-width: 720px) calc(100vw - 40px), ';
 
 // Reflect the photo columns on each layout so a phone only fetches the size it needs.
 function imageSizes(parent) {
-  if (parent.includes('opening-photo')) return '(max-width: 720px) 100vw, 65vw';
+  if (parent.includes('cover-wall-image')) return '(max-width: 650px) calc(100vw - 40px), min(57vw, 1070px)';
+  if (parent.includes('cover-card-image')) return '(max-width: 650px) 92px, min(35vw, 635px)';
+  if (parent.includes('catalogue-photo')) return '(max-width: 600px) calc(100vw - 40px), (max-width: 980px) 51vw, min(48vw, 880px)';
   if (parent.includes('journal-plate')) return mobileColumn + 'min(44vw, 840px)';
   if (parent.includes('field-panorama')) return '(max-width: 720px) calc(100vw - 40px), min(92vw, 1720px)';
   if (parent.includes('work-img')) return '(max-width: 500px) calc(100vw - 40px), (max-width: 720px) 46vw, min(44vw, 840px)';
