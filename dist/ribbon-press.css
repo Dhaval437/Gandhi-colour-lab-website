@@ -54,41 +54,25 @@
 .gcl-ribbon-enquire:hover { color: #953957; }
 .gcl-ribbon-actions a:focus-visible { outline: 3px solid #9e2d55; outline-offset: 4px; }
 
-/* Two tangent quarter-turns carry the same ink tracks from one sheet edge to the other. */
+/* Size the drawing uniformly so its circular bends and ink widths stay true
+   at every viewport. The long horizontal tails bleed to the edges of the cover. */
 .gcl-ribbon-art {
   --bend: clamp(180px, 19vw, 325px);
   --elbow: calc(50% - min(10vw, 180px));
-  --axis: 50%;
-  --tracks: transparent 0 32%, #167563 32% 41%, transparent 41% 42.3%,
-    #5bb6ac 42.3% 47.3%, transparent 47.3% 48.6%, #529c93 48.6% 52.8%,
-    transparent 52.8% 54.1%, #f2b836 54.1% 64%, transparent 64% 65.3%,
-    #e87535 65.3% 69.8%, transparent 69.8% 71.1%, #d54c74 71.1% 82.8%,
-    transparent 82.8% 84.1%, #ae3a69 84.1% 88%, transparent 88% 89.3%,
-    #193f36 89.3% 95.5%, transparent 95.5% 96.8%, #193f36 96.8% 100%, transparent 100%;
-  --counter: transparent 0 32%, #193f36 32% 35.2%, transparent 35.2% 36.5%,
-    #193f36 36.5% 42.7%, transparent 42.7% 44%, #ae3a69 44% 47.9%,
-    transparent 47.9% 49.2%, #d54c74 49.2% 60.9%, transparent 60.9% 62.2%,
-    #e87535 62.2% 66.7%, transparent 66.7% 68%, #f2b836 68% 77.9%,
-    transparent 77.9% 79.2%, #529c93 79.2% 83.4%, transparent 83.4% 84.7%,
-    #5bb6ac 84.7% 89.7%, transparent 89.7% 91%, #167563 91% 100%, transparent 100%;
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
-.gcl-ribbon-art span { position: absolute; height: var(--bend); }
-.gcl-ribbon-start { inset: var(--axis) auto auto 0; width: calc(var(--elbow) + .5px); background: linear-gradient(to bottom, var(--tracks)); }
-.gcl-ribbon-low { top: var(--axis); left: var(--elbow); width: var(--bend); background: radial-gradient(circle var(--bend) at left top, var(--tracks)); }
-.gcl-ribbon-high {
-  top: calc(var(--axis) - var(--bend));
-  left: calc(var(--elbow) + var(--bend) * .32);
-  width: var(--bend);
-  background: radial-gradient(circle var(--bend) at right bottom, var(--counter));
-}
-.gcl-ribbon-end {
-  top: calc(var(--axis) - var(--bend));
-  left: calc(var(--elbow) + var(--bend) * 1.32 - .5px);
-  right: 0;
-  background: linear-gradient(to top, var(--counter));
+.gcl-ribbon-vector {
+  position: absolute;
+  top: 50%;
+  left: var(--elbow);
+  width: calc(var(--bend) * 1.32);
+  height: calc(var(--bend) * 2);
+  transform: translateY(-50%);
+  overflow: visible;
+  shape-rendering: geometricPrecision;
 }
 @media (max-width: 1050px) {
   .gcl-ribbon-cover {
@@ -128,39 +112,12 @@
   .site-header.cover-header .header-inner { width: calc(100% - 2 * var(--page-gutter)); }
 }
 
-/* Ink advances across the straight runs and sweeps radially around each bend. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (clip-path: polygon(0 0, 0 100%, 100% 0)) {
-    .gcl-ribbon-start {
-      animation: ribbon-feed 350ms cubic-bezier(.4, 0, .8, .8) backwards;
-    }
-    .gcl-ribbon-low {
-      animation: ribbon-first-turn 210ms linear 350ms backwards;
-    }
-    .gcl-ribbon-high {
-      animation: ribbon-second-turn 210ms linear 560ms backwards;
-    }
-    .gcl-ribbon-end {
-      animation: ribbon-feed 310ms cubic-bezier(.2, .2, .45, 1) 770ms backwards;
-    }
-
-    @keyframes ribbon-feed {
-      from { clip-path: inset(0 100% 0 0); }
-      to { clip-path: inset(0); }
-    }
-    @keyframes ribbon-first-turn {
-      0% { clip-path: polygon(0 0, 0 100%, 0 100%, 0 100%); }
-      25% { clip-path: polygon(0 0, 0 100%, 41.42% 100%, 41.42% 100%); }
-      50% { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 100%); }
-      75% { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 41.42%); }
-      100% { clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0); }
-    }
-    @keyframes ribbon-second-turn {
-      0% { clip-path: polygon(100% 100%, 0 100%, 0 100%, 0 100%); }
-      25% { clip-path: polygon(100% 100%, 0 100%, 0 58.58%, 0 58.58%); }
-      50% { clip-path: polygon(100% 100%, 0 100%, 0 0, 0 0); }
-      75% { clip-path: polygon(100% 100%, 0 100%, 0 0, 58.58% 0); }
-      100% { clip-path: polygon(100% 100%, 0 100%, 0 0, 100% 0); }
-    }
+  .gcl-ribbon-art {
+    animation: ribbon-print 1.08s cubic-bezier(.35, .06, .45, 1) backwards;
+  }
+  @keyframes ribbon-print {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
   }
 }

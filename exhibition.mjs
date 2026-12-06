@@ -6,16 +6,27 @@ export const cardEnquiry = { name: 'Printed card samples', service: 'Commercial 
 export function homeOpening() {
   const chapters = [['selected', 'Selected work'], ['services', 'Services'], ['people', 'Our studio'], ['enquire', 'Enquire']];
   const chapterLinks = chapters.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('');
+  // The two arc centres are 1320 units apart. Complementary radii give each stripe
+  // a common upright tangent in the middle and horizontal tangents at each end.
+  const bands = [
+    [365, 90, '#167563'], [448, 50, '#5bb6ac'], [507, 42, '#529c93'],
+    [590.5, 99, '#f2b836'], [675.5, 45, '#e87535'], [769.5, 117, '#d54c74'],
+    [860.5, 39, '#ae3a69'], [924, 62, '#193f36'], [984, 32, '#193f36']
+  ];
+  const stripes = bands.map(([radius, width, colour]) => {
+    const next = 1320 - radius;
+    const curve = `M-32768 ${radius} H0 A${radius} ${radius} 0 0 0 ${radius} 0 A${next} ${next} 0 0 1 1320 -${next} H34088`;
+    return `<path d="${curve}" stroke="${colour}" stroke-width="${width}"/>`;
+  }).join('\n      ');
   return `<section class="gcl-ribbon-cover" aria-labelledby="home-title">
   <div class="gcl-ribbon-title">
     <p class="gcl-ribbon-origin">Phaltan, Maharashtra <span aria-hidden="true">·</span> Since 1998</p>
     <h1 id="home-title">Gandhi <em>Colour Lab</em></h1>
   </div>
   <div class="gcl-ribbon-art" aria-hidden="true">
-    <span class="gcl-ribbon-start"></span>
-    <span class="gcl-ribbon-low"></span>
-    <span class="gcl-ribbon-high"></span>
-    <span class="gcl-ribbon-end"></span>
+    <svg class="gcl-ribbon-vector" viewBox="0 -1000 1320 2000" fill="none" focusable="false">
+      ${stripes}
+    </svg>
   </div>
   <div class="gcl-ribbon-copy">
     <p>From a paper invitation to a shopfront sign, we design and make work for people and businesses in Phaltan.</p>

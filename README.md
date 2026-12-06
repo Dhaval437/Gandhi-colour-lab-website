@@ -48,4 +48,8 @@ node build.mjs
 
 Refresh the local preview to see the result. When adding photographs, you can generate smaller mobile versions with `python prepare-images.py` before building. This optional image step uses Pillow.
 
-For a static host, publish the top-level files in `dist/` together with `dist/media/` and `dist/fonts/`. The build also generates a Worker entry point in `dist/server/` and its assets in `dist/client/` for the hosted site.
+## Deploy to Cloudflare Pages
+
+Select this repository and the `main` branch in a Cloudflare Pages project. Use the repository root, choose **None** for the framework preset, set the build command to `node build-pages.mjs`, and enter `pages-dist` as the output directory. For a manual upload, run the same command locally and upload the contents of `pages-dist/`.
+
+The static export uses `https://gandhicolourlab.com` for canonical URLs and the sitemap. After attaching the domain, check the homepage, `/work`, `/contact`, `/favicon.ico` and `/robots.txt`. An unknown path should return HTTP 404.
