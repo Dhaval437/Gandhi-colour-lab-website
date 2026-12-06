@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { framePolicy, responseHeaders } from './site-response.mjs';
 
 const output = fileURLToPath(new URL('./dist/', import.meta.url));
-const siteOrigin = 'https://gandhi-colour-lab.swidin-raman-8728.chatgpt.site';
+export const primaryOrigin = 'https://gandhicolourlab.com';
 const brochureName = 'gandhi-colour-lab-brochure.pdf';
 const types = {
   '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -21,6 +21,10 @@ function listFiles(directory) {
   });
 }
 
+export function publicPagePath(name) {
+  return name === 'index.html' ? '/' : '/' + name.slice(0, -5);
+}
+
 export function buildSiteWorker(renderedPages, pagePolicy, textNames) {
   const client = join(output, 'client');
   const server = join(output, 'server');
@@ -31,7 +35,7 @@ export function buildSiteWorker(renderedPages, pagePolicy, textNames) {
 
   const pages = {};
   for (const [name, html] of renderedPages) {
-    const path = name === 'index.html' ? '/' : '/' + name.slice(0, -5);
+    const path = publicPagePath(name);
     const policy = pagePolicy(name);
     pages[path] = { html, policy };
     for (const route of [path, '/' + name]) {
@@ -43,12 +47,12 @@ export function buildSiteWorker(renderedPages, pagePolicy, textNames) {
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...sitemapPaths.map(path => '  <url><loc>' + siteOrigin + path + '</loc></url>'),
+    ...sitemapPaths.map(path => '  <url><loc>' + primaryOrigin + path + '</loc></url>'),
     '</urlset>',
     '',
   ].join('\n');
   writeFileSync(join(output, 'sitemap.xml'), sitemap);
-  writeFileSync(join(output, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + siteOrigin + '/sitemap.xml\n');
+  writeFileSync(join(output, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + primaryOrigin + '/sitemap.xml\n');
   const textAssets = Object.fromEntries([...textNames, 'robots.txt', 'sitemap.xml'].map(name => ['/' + name, {
     type: types[extname(name)], body: readFileSync(join(output, name), 'utf8'),
   }]));

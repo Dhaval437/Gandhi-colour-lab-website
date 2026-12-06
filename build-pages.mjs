@@ -43,18 +43,18 @@ const customSitemap = sitemap.replace(/<loc>([^<]+)<\/loc>/g, (_, address) => {
   for (const [, name] of html.matchAll(/<(?:link rel="stylesheet" href|script src)="([a-z0-9-]+\.(?:css|js))"/g)) {
     stylesAndScripts.add(name);
   }
-  let pageInfo = `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">`;
   let page = html.replaceAll(shareImage.href, customShareImage.href)
+    .replace('<link rel="canonical"', searchIcon + '<link rel="canonical"')
     .replace(/(<a\b[^>]*?\shref=")([a-z0-9-]+)\.html(?=["?#])/g, (_, prefix, slug) =>
       prefix + (slug === 'index' ? '/' : '/' + slug))
     // Keep the studio's public address usable without Cloudflare's injected JavaScript.
     .replace(/<a\b[^>]*\shref="mailto:[^"]+"[^>]*>[\s\S]*?<\/a>/g, '<!--email_off-->$&<!--/email_off-->');
   if (path === '/') {
-    pageInfo += `<script type="application/ld+json">${websiteData}</script>`;
-    page = page.replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]+)/,
+    page = page.replace('</head>', `<script type="application/ld+json">${websiteData}</script></head>`)
+      .replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]+)/,
       (_, prefix, policy) => prefix + allowWebsiteData(policy));
   }
-  writeFileSync(join(output, file), page.replace('</head>', searchIcon + pageInfo + '</head>'));
+  writeFileSync(join(output, file), page);
   return `<loc>${canonical}</loc>`;
 });
 for (const name of stylesAndScripts) copyFileSync(join(dist, name), join(output, name));

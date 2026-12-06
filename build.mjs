@@ -10,7 +10,7 @@ import { homeOpening, cardEnquiry, fieldChapter, materialsChapter, letteringChap
 import { industryPage, studioPage } from './editorial-pages.mjs';
 import { servicesPage } from './services-page.mjs';
 import { injectResponsiveImages } from './responsive-images.mjs';
-import { buildSiteWorker } from './build-site-worker.mjs';
+import { buildSiteWorker, primaryOrigin, publicPagePath } from './build-site-worker.mjs';
 
 const media = 'media/';
 export const shareImage = new URL('/media/gandhi-colour-lab-share.png', 'https://gandhi-colour-lab.swidin-raman-8728.chatgpt.site');
@@ -111,7 +111,9 @@ function projectDirectoryTools() {
 }
 const renderedPages = new Map();
 function write(name, html) {
+  const canonical = primaryOrigin + publicPagePath(name);
   const checked = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + pagePolicy(name) + '">')
+    .replace('</head>', `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"></head>`)
     .replace(/(<script src|<link rel="stylesheet" href)="([^"]+)"/g, (_, tag, asset) => {
       if (!Object.hasOwn(integrity, asset)) throw new Error('Unknown script or stylesheet: ' + asset);
       return tag + '="' + asset + '" integrity="' + integrity[asset] + '"';

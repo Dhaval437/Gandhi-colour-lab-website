@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gandhi-colour-lab.swidin-raman-8728.chatgpt.site/sitemap.xml
+Sitemap: https://gandhicolourlab.com/sitemap.xml
