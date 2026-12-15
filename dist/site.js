@@ -135,6 +135,31 @@ function modal(dialog) {
   select('[data-dismiss]',dialog).addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close()});
 }
+// Pages can return the whole MP4 to a range request. Use one verified
+// in-memory copy for the backdrop and the dialog so every cue is seekable.
+// Nothing is requested until the film is viewed or explicitly opened.
+const studioReel = (() => {
+  let pending;
+  return () => {
+    if (pending) return pending;
+    const source = select('.film-modal video source');
+    const direct = source.src;
+    if (!window.fetch || !URL.createObjectURL) return Promise.resolve(direct);
+    pending = fetch(direct, {
+      mode:'same-origin', credentials:'omit', redirect:'error', integrity:source.dataset.digest
+    }).then(async response=>{
+      if (!response.ok || !response.headers.get('content-type')?.startsWith('video/mp4')) {
+        throw new Error('Studio film unavailable');
+      }
+      return URL.createObjectURL(await response.blob());
+    }).catch(()=>{
+      pending = null;
+      return direct; // Keep native playback on browsers without object URL support.
+    });
+    return pending;
+  };
+})();
+
 function filmPlayer() {
   const dialog=select('.film-modal');
   if(!dialog) return;
@@ -142,16 +167,39 @@ function filmPlayer() {
   const label=select('[data-clip]',dialog);
   const clips=[[0,'Large-format printing'],[3.8,'Cutting reflective vinyl'],[10.1,'RKC roadside panels'],[12.6,'Wari procession standees'],[14.87,'Ganesh procession standees']];
   modal(dialog);
-  all('[data-film]').forEach(btn=>btn.addEventListener('click',()=>{
+  const chapter = time=>clips.findLast(([at])=>at<=time)?.[1] || clips[0][1];
+  let generation=0;
+  all('[data-film]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const request=++generation;
+    const cue=Number(btn.dataset.time)||0;
     document.dispatchEvent(new CustomEvent('reel',{detail:true}));
     dialog.showModal();
-    video.currentTime=Number(btn.dataset.time)||0;
-    video.play().catch(()=>{ /* Native play controls remain available. */ });
+    label.textContent='Loading · '+chapter(cue);
+    video.controls=false;
+    const src=await studioReel();
+    if(!dialog.open || request!==generation) return;
+    if(video.src!==src)video.src=src;
+    const seek=()=>{
+      if(!dialog.open || request!==generation)return;
+      video.controls=true;
+      video.currentTime=cue;
+      label.textContent=chapter(cue);
+    };
+    if(video.readyState>=1)seek();
+    else video.addEventListener('loadedmetadata',seek,{once:true});
+    video.play().catch(()=>{
+      if(dialog.open && request===generation) video.controls=true;
+    });
   }));
   video.addEventListener('timeupdate',()=>{
-    label.textContent=clips.findLast(([at])=>at<=video.currentTime)?.[1] || clips[0][1];
+    if(dialog.open && video.controls)label.textContent=chapter(video.currentTime);
+  });
+  video.addEventListener('error',()=>{
+    label.textContent='Please reopen the film to try again.';
+    video.controls=true;
   });
   dialog.addEventListener('close',()=>{
+    ++generation;
     video.pause();
     document.dispatchEvent(new CustomEvent('reel',{detail:false}));
   });

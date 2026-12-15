@@ -40,6 +40,11 @@ class Page(HTMLParser):
         check('<meta property="og:url" content="'+public(self.name)+'">' in source,self.name+' share link')
         check('href="/favicon-96.png"' in source,self.name+' favicon')
         check(not re.search(r'<style\b| style="| on\w+="',source,re.I),self.name+' inline code')
+        if self.name in ('index.html','studio.html'):
+            check('data-digest="'+digest((folder/'media/reel.mp4').read_bytes())+'"' in source,self.name+' film hash')
+            check("connect-src 'self'" in source and "media-src 'self' blob:" in source,self.name+' local playback policy')
+        else:
+            check("connect-src 'none'" in source,self.name+' unexpected connections')
         if self.name=='index.html':
             data=re.search(r'<script type="application/ld\+json">(.+?)</script>',source).group(1)
             check(digest(data.encode()) in headers,self.name+' structured data hash')
@@ -77,6 +82,8 @@ for f in files:pages[f.name]=Page(f)
 check(len(pages)==6+len(ids),'expected six main pages plus all projects')
 error_page=(folder/'404.html').read_text(encoding='utf8')
 check('content="noindex"' in error_page and 'href="/work"' in error_page,'404 page')
+reel_sources=headers.split('connect-src ')[1].split(';')[0].split()
+check(set(reel_sources)=={'https://'+host+'/media/reel.mp4' for host in ['gandhicolourlab.com','www.gandhicolourlab.com','gandhi-colour-lab.pages.dev']},'film request restriction')
 locations=[elem.text for elem in ElementTree.parse(folder/'sitemap.xml').iter() if elem.tag.endswith('}loc')]
 expected_urls={public(name) for name in pages}|{origin+'/gandhi-colour-lab-brochure.pdf'}
 check(len(locations)==len(expected_urls) and set(locations)==expected_urls,'sitemap URLs')

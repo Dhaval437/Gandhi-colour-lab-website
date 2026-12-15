@@ -61,10 +61,10 @@ Run these commands in the repository root. The audit uses Python 3.10 or later. 
 node build-pages.mjs
 node checks/motion.cjs
 py checks/verify.py
-node preview.mjs 4195 --review
+node preview.mjs 4195 --review --whole-video
 ```
 
-Open [layout and interaction checks](http://127.0.0.1:4195/qa.html) and [motion checks](http://127.0.0.1:4195/qa.html?motion) one at a time. The checks exercise the gallery, service search, studio film, print controls, project links and a sample enquiry without sending a message. The review routes are available only on the local server with `--review`.
+Open [layout and interaction checks](http://127.0.0.1:4195/qa.html) and [motion checks](http://127.0.0.1:4195/qa.html?motion) one at a time. The checks exercise the gallery, service search, studio film, print controls, project links and a sample enquiry without sending a message. The `--whole-video` flag simulates a server that responds with a full MP4 even when the browser asks for part of it. The studio player shares one verified in-memory copy between the preview and chapter controls. The review routes are available only on the local server with `--review`.
 
 ## Publish
 

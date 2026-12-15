@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { documentHead, publicLinks } from './public.mjs';
+import { documentHead, publicLinks, reelIntegrity } from './public.mjs';
 import { studio, services } from './content.mjs';
 
 const out = new URL('../dist/',import.meta.url);
@@ -120,10 +120,10 @@ export const filmButton = (label='Play studio reel')=>`<button type="button" cla
 export const filmDialog = `<dialog class="film-modal" aria-labelledby="film-title">
   <div class="film-wrap">
     <div class="film-nav"><div>${mark}<h2 id="film-title">Studio reel</h2><span>00:20</span></div><button class="circle" type="button" aria-label="Close studio reel" data-dismiss>${icon('X')}</button></div>
-    <video controls playsinline preload="none" poster="media/workshop-reflective-cutter.webp" aria-label="Silent film of printing, vinyl cutting, roadside displays and tabletop standees in Phaltan">
-      <source src="media/reel.mp4" type="video/mp4">
+    <video controls muted playsinline preload="none" poster="media/workshop-reflective-cutter.webp" aria-label="Silent film of printing, vinyl cutting, roadside displays and tabletop standees in Phaltan">
+      <source src="media/reel.mp4" type="video/mp4" data-digest="${reelIntegrity}">
     </video>
-    <div class="film-caption"><span data-clip>Large-format printing</span><span>Phaltan, Maharashtra</span></div>
+    <div class="film-caption"><span data-clip role="status">Large-format printing</span><span>Phaltan, Maharashtra</span></div>
   </div>
 </dialog>`;
 

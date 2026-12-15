@@ -18,6 +18,9 @@ const headers=Object.fromEntries(
   readFileSync(resolve(root,'_headers'),'utf8').split('/favicon.ico')[0].trim().split(/\r?\n/).slice(1)
   .map(line=>{const colon=line.indexOf(':');return [line.slice(0,colon).trim(),line.slice(colon+1).trim()]})
 );
+// Local QA uses the same single-file restriction on the loopback origin.
+headers['Content-Security-Policy']=headers['Content-Security-Policy'].replace(
+  /connect-src [^;]+/, 'connect-src http://'+host+':'+port+'/media/reel.mp4 http://localhost:'+port+'/media/reel.mp4');
 const testHeaders={'Cache-Control':'no-store','X-Robots-Tag':'noindex'};
 createServer(async (req,res)=>{
   const end=(code)=>{
@@ -39,8 +42,10 @@ createServer(async (req,res)=>{
     const info=await stat(filename);
     if(!info.isFile())return end(404);
     let start=0,endAt=info.size-1;
-    const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+    const wholeVideo=process.argv.includes('--whole-video') && file.endsWith('.mp4');
+    const range=!wholeVideo && req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
     const response={...(testPage?testHeaders:headers),'Content-Type':types[extname(filename)],'Accept-Ranges':'bytes'};
+    if(wholeVideo)delete response['Accept-Ranges'];
     if(range){
       start=Number(range[1]);
       if(range[2])endAt=Math.min(endAt,Number(range[2]));

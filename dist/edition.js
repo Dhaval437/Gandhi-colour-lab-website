@@ -214,10 +214,15 @@
     toggle.setAttribute('aria-label',live?'Pause workshop preview':player.ended?'Replay workshop preview':'Play workshop preview');
     if(!tick)frame();
   }
-  function sync(){
+  let playRequest=0;
+  async function sync(){
+    const request=++playRequest;
     if(blocked||document.hidden||!onScreen||!allow){player.pause();return}
     if(player.ended&&!requested){allow=false;return}
     if(!player.paused)return;
+    const src=await studioReel();
+    if(request!==playRequest || blocked || document.hidden || !onScreen || !allow)return;
+    if(player.src!==src)player.src=src;
     player.muted=true;
     player.play().then(()=>{started=true;requested=false}).catch(()=>status());
   }
@@ -244,7 +249,7 @@
   document.addEventListener('menu-visibility',setBlocked);
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pageshow',sync);
-  window.addEventListener('pagehide',()=>player.pause());
+  window.addEventListener('pagehide',()=>{++playRequest;player.pause()});
   less.addEventListener('change',()=>{if(less.matches){allow=false;sync()}});
   document.querySelector('.play-motion')?.addEventListener('click',e=>{
     if(!started)allow=!e.currentTarget.classList.contains('paused')&&!navigator.connection?.saveData;

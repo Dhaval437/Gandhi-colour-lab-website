@@ -31,6 +31,7 @@ const scripts = ['sculpture.js','press.js','motion.js','site.js','stories.js','e
 const styles = ['style.css','sections.css','pages.css','responsive.css','stories.css','edition.css'];
 export const resources = [...scripts, ...styles];
 const digest = bytes => 'sha384-' + createHash('sha384').update(bytes).digest('base64');
+export const reelIntegrity = digest(readFileSync(new URL('../dist/media/reel.mp4',import.meta.url)));
 const assets = new Map(resources.map(file => {
   const bytes = readFileSync(new URL('../dist/'+file,import.meta.url));
   const version = createHash('sha256').update(bytes).digest('hex').slice(0,12);
@@ -45,6 +46,12 @@ const policy = [
   "object-src 'none'", "base-uri 'none'", "form-action 'none'",
   "require-trusted-types-for 'script'", "trusted-types 'none'"
 ].join('; ');
+// Only the homepage and studio can fetch the reel. Their separate meta
+// policy also enforces same-origin, even across our two public addresses.
+const reelHosts = [origin, 'https://www.gandhicolourlab.com', 'https://gandhi-colour-lab.pages.dev'];
+const reelPolicy = policy.replace("media-src 'self'", "media-src 'self' blob:");
+const serverPolicy = reelPolicy.replace("connect-src 'none'",
+  'connect-src '+reelHosts.map(host=>host+'/media/reel.mp4').join(' '));
 export const headers = `/*
   Cache-Control: private, no-store
   Referrer-Policy: no-referrer
@@ -53,7 +60,7 @@ export const headers = `/*
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: ${policy}; frame-ancestors 'self'
+  Content-Security-Policy: ${serverPolicy}; frame-ancestors 'self'
 /favicon.ico
   Content-Type: image/vnd.microsoft.icon
 `;
@@ -61,13 +68,15 @@ export const headers = `/*
 export function documentHead(id,title,lead,dark) {
   const home = id === 'index';
   const missing = id === '404';
+  const pagePolicy = home || id === 'studio'
+    ? reelPolicy.replace("connect-src 'none'", "connect-src 'self'") : policy;
   const url = urlFor(id);
   const links = styles.filter(file => file !== 'pages.css' || !home);
   const js = missing ? [] : home ? scripts : scripts.slice(3);
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
+    `<meta http-equiv="Content-Security-Policy" content="${pagePolicy}">`,
     `<meta name="robots" content="${missing?'noindex':'index,follow,max-image-preview:large'}">`,
     '<meta name="referrer" content="no-referrer">',
     `<meta name="theme-color" content="${dark?'#061f1c':'#f9f9f5'}">`,

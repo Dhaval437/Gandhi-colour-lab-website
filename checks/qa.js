@@ -116,6 +116,7 @@ async function interactions() {
   click('[data-film]');
   const start=performance.now();while(v.currentTime<.1 && performance.now()-start<5000)await wait(66);
   test(el('.film-modal').open&&v.currentTime>0&&v.duration>19.85,'studio film playback');
+  test(v.seekable.length>0&&v.seekable.end(0)>=19.85,'chapter seeking even on a full response');
   print('Reel '+v.videoWidth+'×'+v.videoHeight+' '+v.duration.toFixed(2)+' s');
   v.currentTime=11.48;await wait(220);
   test(el('[data-clip]').textContent.includes('RKC'),'synchronised film captions');
@@ -126,6 +127,18 @@ async function interactions() {
   click('[data-time="10.1"]');await wait(270);
   test(el('.film-modal').open&&v.currentTime>=10&&v.currentTime<13&&preview.paused,'studio reel opens selected chapter and suspends backdrop');
   click('[data-dismiss]');await tick();
+  // The small QA iframe may keep autoplay off. Exercise the explicit play
+  // control before comparing the two players' lazily assigned sources.
+  if(preview.paused)click('.press-toggle');
+  const began=performance.now();
+  while((preview.paused||!preview.videoWidth)&&performance.now()-began<2200)await wait(50);
+  test(!preview.paused&&preview.src===v.src&&v.src.startsWith('blob:'),'shared reel source');
+  for(const link of all('.press-chapters button')){
+    link.click();await wait(230);
+    const cue=Number(link.dataset.time);
+    test(!v.paused&&Math.abs(v.currentTime-cue)<1,'direct chapter '+cue);
+    click('[data-dismiss]');await tick();
+  }
   if(!preview.paused)click('.press-toggle');
   test(preview.paused,'workshop preview pauses');
   for(const entry of all('.home-services .service')){
