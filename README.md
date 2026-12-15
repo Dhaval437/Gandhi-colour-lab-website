@@ -1,55 +1,80 @@
 # Gandhi Colour Lab
 
-Gandhi Colour Lab began as a photographic printing studio in Phaltan, Maharashtra, in 1998. Today the team restores family photographs, produces shopfront and factory signage, fabricates display pieces and takes on custom orders for businesses and local institutions. Swidin Ramanlal Gandhi is the founder and CEO. Ramanlal Jivraj Gandhi is the co-founder and CFO.
+[Visit the website](https://gandhicolourlab.com/) · [Browse the work](https://gandhicolourlab.com/work) · [Download the brochure](https://gandhicolourlab.com/gandhi-colour-lab-brochure.pdf)
 
-The website showcases work such as the TI India entrance signage, the Cummins history wall in Phaltan and RKC roadside panels. Jakson and Tube Investments of India Limited commission the lab directly. Work for Cummins comes through its vendors. Visitors can browse project photographs, search the service directory and prepare a brief to review in WhatsApp before sending. [Download the studio brochure (PDF)](dist/gandhi-colour-lab-brochure.pdf)
+Gandhi Colour Lab opened in 1998 in Phaltan, Maharashtra. Swidin Ramanlal Gandhi, founder and CEO, and Ramanlal Jivraj Gandhi, co-founder and CFO, lead a team that makes photographic prints, shop signs, industrial displays and custom objects.
+
+The portfolio includes 19 project stories. Visitors can see an entrance pylon for Tube Investments of India, RKC roadside panels, hand-painted Warkari figures and a wall tracing the history of a Cummins facility. Gandhi Colour Lab is a direct vendor to Jakson and Tube Investments of India. Cummins assignments come through its vendors.
+
+The homepage lets visitors separate and recombine the four printing inks in a kingfisher illustration. Three other interactive studies explore folded paper, and a 20-second workshop film shows printing, cutting and finished work. The site supports reduced motion, keyboard navigation, touch gestures and a fallback for browsers without WebGL.
 
 ## Services
 
-| Service | What you can commission |
+| Service | Work available |
 | --- | --- |
-| Photography and fine art | Photo restoration and retouching, passport photos, Noritsu silver-halide prints, canvas prints and custom framing. |
-| Commercial printing | Visiting cards, invitations, brochures, stamps, lamination and UV-protective coatings. |
-| Signage and graphics | Shopfront signs, acrylic light boards, nameplates, banners, vehicle graphics, reflective vinyl and workplace displays. |
-| Technical printing and scanning | Large-format prints and scans of engineering plans, AutoCAD drawings and maps. |
-| CNC and laser work | Routed or carved wood, cut and bent acrylic, laser engraving and fibre-laser marking for metal identification plates. |
-| Personalised merchandise | Photo mugs, printed T-shirts, promotional gifts and branded merchandise. |
-| 3D printing | Custom miniatures, display models and objects made from a reference or an existing 3D file. |
-| AI workflow automation | Businesses can commission workflows for enquiry follow-up, document and form entry, spreadsheet updates, reporting and staff approvals. The site illustrates the service with a meeting note turned into a draft task for review. |
+| Photography and fine art | Restoration, portraits, photographic prints, canvas and framing |
+| Commercial printing | Visiting cards, brochures, stationery, invitations and stamps |
+| Signage and graphics | Shopfronts, nameplates, reflective vinyl, wayfinding and factory displays |
+| Technical printing and scanning | Drawings, plans, engineering prints and maps |
+| CNC and laser work | Routed wood, cut acrylic, engraving and marking |
+| Personalised merchandise | Printed mugs, T-shirts, gifts and branded merchandise |
+| 3D printing | Individual miniatures, display models, surface finishing and hand painting |
+| AI and workflow automation | Enquiry follow-up, document processing and tasks from meeting notes. The examples demonstrate possible workflows for prospective clients. |
 
-## Run the website locally
+The [enquiry page](https://gandhicolourlab.com/contact) prepares a message locally for review. The visitor chooses whether to open WhatsApp or their email app and send it. The site has no form backend, tracking script or customer database.
 
-You need Git to clone the repository and Python 3 to run the local preview server. The ready-to-serve pages and assets are included in `dist/`, so you can preview the site immediately.
+**Studio contact**<br>
+Shree Complex, Narali Baug, Phaltan, Satara, Maharashtra 415523<br>
+[+91 86864 67575](tel:+918686467575) · [gclphaltan@gmail.com](mailto:gclphaltan@gmail.com)
+
+## Run locally
+
+Use Node.js 22 or 24 and Git. The build uses built-in Node modules and the assets included here.
 
 ```sh
 git clone https://github.com/Dhaval437/Gandhi-colour-lab-website.git
 cd Gandhi-colour-lab-website
-python -m http.server 8000 --bind 127.0.0.1 --directory dist
+node build-pages.mjs
+node preview.mjs
 ```
 
-If your system uses a different name for Python 3, replace `python` with `py -3` on Windows or `python3` on macOS and Linux. Open the [local homepage](http://127.0.0.1:8000/) in a browser. Press Ctrl+C in the terminal to stop the server.
+Open [the local website](http://127.0.0.1:4195/) and use Ctrl+C to stop the server. The preview serves extensionless routes, security headers, a custom 404 page and video byte ranges. Regenerate the build after edits. Restart the server after a header or script change so it picks up the new integrity hashes.
 
-## Edit and rebuild
+## Editing guide
 
-| To change | Edit |
+| Area | Source |
 | --- | --- |
-| Ribbon Press homepage and its one-time ink animation | [Homepage opening](exhibition.mjs) and [ribbon stylesheet](dist/ribbon-press.css). Visitors who prefer reduced motion see the finished artwork immediately. |
-| Service directory entries | [services.html](services.html) in the repository root |
-| Services page layout and AI workflow example | [services-page.mjs](services-page.mjs) |
-| Studio story, leadership and industrial relationships | [editorial-pages.mjs](editorial-pages.mjs) |
-| Portfolio entries and case studies | [projects.mjs](projects.mjs), [archive-projects.mjs](archive-projects.mjs), [field-projects.mjs](field-projects.mjs) and [work-journal.mjs](work-journal.mjs) |
-| Shared styling, browser interactions and photographs | Stylesheets and scripts in [dist/](dist/), and images in [dist/media/](dist/media/) |
+| Shared navigation, photographs and footer | [Layout](tools/layout.mjs) |
+| Homepage and interactive art | [Home](tools/home.mjs), [printing inks](dist/press.js), [paper geometry](dist/sculpture.js) and [motion controls](dist/motion.js) |
+| Services, portfolio and enquiries | [Studio and service information](tools/content.mjs), [inside pages](tools/pages.mjs), [project data](tools/work.json), [gallery and project templates](tools/portfolio.mjs) |
+| Process chapters and timeline | [Story templates](tools/stories.mjs) and [interactions](dist/stories.js) |
+| Search metadata, share cards and security | [Public page settings](tools/public.mjs) and [build](build.mjs) |
+| Images, video and type | [Public asset list](tools/assets.json), [image dimensions](tools/dimensions.json), [media](dist/media/), [artwork](dist/art/) and [fonts](dist/fonts/) |
 
-After editing, run the build from the repository root using Node.js. The build uses Node’s built-in modules and regenerates the HTML pages and script integrity hashes.
+Edit the templates and source assets. The build writes HTML, crawler files and `_headers` in `dist/` and exports the approved public files to `pages-dist/`. Register new photos in the asset list and record their dimensions. The icon sources in `dist/icons/` are embedded as SVG when the templates render. Font and icon licences are stored with their respective files.
+
+## Check a release
+
+Run these commands in the repository root. The audit uses Python 3.10 or later. On macOS and Linux, use `python3` in place of `py`.
 
 ```sh
-node build.mjs
+node build-pages.mjs
+node checks/motion.cjs
+py checks/verify.py
+node preview.mjs 4195 --review
 ```
 
-Refresh the local preview to see the result. When adding photographs, you can generate smaller mobile versions with `python prepare-images.py` before building. This optional image step uses Pillow.
+Open [layout and interaction checks](http://127.0.0.1:4195/qa.html) and [motion checks](http://127.0.0.1:4195/qa.html?motion) one at a time. The checks exercise the gallery, service search, studio film, print controls, project links and a sample enquiry without sending a message. The review routes are available only on the local server with `--review`.
 
-## Deploy to Cloudflare Pages
+## Publish
 
-Select this repository and the `main` branch in a Cloudflare Pages project. Use the repository root, choose **None** for the framework preset, set the build command to `node build-pages.mjs`, and enter `pages-dist` as the output directory. For a manual upload, run the same command locally and upload the contents of `pages-dist/`.
+The production site uses the existing `gandhi-colour-lab` Cloudflare Pages project with Direct Upload. A GitHub push saves the source. Publishing is a separate step.
 
-The static export uses `https://gandhicolourlab.com` for canonical URLs and the sitemap. After attaching the domain, check the homepage, `/work`, `/contact`, `/favicon.ico` and `/robots.txt`. An unknown path should return HTTP 404.
+1. Build and check the release. Commit the source, generated pages and public assets together.
+2. Upload the **contents** of `pages-dist/` to Production. For ZIP uploads, keep `index.html` and `_headers` at the root. Keep the source tree and local tests out of the upload.
+3. Verify [the homepage](https://gandhicolourlab.com/), [the gallery](https://gandhicolourlab.com/work), [contact](https://gandhicolourlab.com/contact), [favicon](https://gandhicolourlab.com/favicon-96.png), [robots.txt](https://gandhicolourlab.com/robots.txt) and [sitemap](https://gandhicolourlab.com/sitemap.xml). Check both the root and www domains.
+4. If a release fails, restore the preceding successful production deployment in Cloudflare Pages.
+
+The site serves its own scripts, fonts and media. The build derives versioned URLs, integrity hashes and the script policy from the same files. Avoid modifying assets inside the finished export.
+
+© Gandhi Colour Lab. Third-party fonts and icons retain their respective licences.

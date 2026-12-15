@@ -1,4 +1,9 @@
-/dist/client/
-/dist/server/
-/dist/.openai/
 /pages-dist/
+/node_modules/
+*.zip
+.env
+.env.*
+.wrangler/
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "warkari-miniatures",
+    "name": "Warkari miniatures",
+    "category": "3D printing",
+    "service": "3D printing",
+    "type": "Hand-painted 3D prints",
+    "cover": "feature-fugdi.webp",
+    "alt": "Two hand-painted Warkari miniatures in pink and yellow saris holding hands in a fugdi dance.",
+    "intro": "Two dancers clasp hands, a drummer carries his mridangam, and pilgrims walk together. These 3D-printed, hand-painted figures bring the movement and colour of a Warkari procession into miniature.",
+    "note": "Share a reference for the figure, pose or scene you have in mind. We can discuss scale, colour, quantity and how the finished piece will be displayed.",
+    "detail": [
+      "craft-fugdi.webp",
+      "craft-warkari.webp",
+      "figurines-on-printer-bed.webp"
+    ]
+  },
+  {
+    "id": "industrial-sign",
+    "name": "TI India signage",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Industrial signage",
+    "cover": "craft-sign-installation.webp",
+    "alt": "An illuminated TI India sign being installed above the entrance to an industrial site at night.",
+    "intro": "The TI India mark stands out against the steelwork above the entry. A bilingual pylon names the Phaltan plant and carries an illuminated Murugappa emblem at its base.",
+    "note": "For a sign enquiry, send a photograph of the location and the approximate viewing distance. We can discuss dimensions, lettering and illumination.",
+    "detail": [
+      "industry-ti-pylon.webp",
+      "industry-detail-ti-pylon.webp"
+    ]
+  },
+  {
+    "id": "peacock-stationery",
+    "name": "Peacock wedding stationery",
+    "category": "Print",
+    "service": "Commercial printing",
+    "type": "Printed wedding envelopes",
+    "cover": "peacock-wedding-stationery.webp",
+    "alt": "Stacks of white wedding envelopes with a peacock and green botanical border printed along the edges.",
+    "intro": "A peacock sits among leaves and flowers along the edge of each envelope. The open white centre leaves space for the recipient.",
+    "note": "Seen in a stack, the border shows how the design repeats across a whole wedding order.",
+    "detail": []
+  },
+  {
+    "id": "butterfly-artwork",
+    "name": "The butterfly frame",
+    "category": "Framing",
+    "service": "Photography & fine art",
+    "type": "Custom framing",
+    "cover": "feature-framed-art.webp",
+    "alt": "A dark wood-tone frame around a flight of yellow butterflies rising from an illustrated box.",
+    "intro": "A stream of yellow butterflies draws the eye up through this tall composition. The deep, dark frame and white mount give the layered artwork space around its edges.",
+    "note": "Bring in the artwork or a photograph of it. The team can help you choose a frame size, mount and finish that suit the piece and the wall where it will hang.",
+    "detail": [
+      "work-framed-art.webp"
+    ]
+  },
+  {
+    "id": "destination-zero",
+    "name": "Destination Zero",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Workplace wall graphics",
+    "cover": "craft-wall-graphics.webp",
+    "alt": "The Destination Zero wall installation with landscape graphics and Cummins imagery wrapping around a doorway.",
+    "intro": "A workplace corridor became a full-height canvas. The Destination Zero graphics bring landscape photography, illustrations and messaging together across a wall interrupted by doors and corners.",
+    "note": "Tell us which walls you want to cover and share their measurements or a photograph. We can discuss artwork, scale and how the design will meet the edges of the space.",
+    "detail": [
+      "industry-detail-cummins-environment.webp"
+    ]
+  },
+  {
+    "id": "empire-towers-lettering",
+    "name": "Empire Towers lettering",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Built-up sign letters",
+    "cover": "feature-empire-towers.webp",
+    "alt": "The red EMPIRE TOWERS lettering in a studio presentation, showing the depth of its pale metal sides.",
+    "intro": "Glossy red faces sit over pale metal sides to give each letter depth. The workshop photograph shows the full Empire Towers name laid out against its spacing guides.",
+    "note": "Share the name or logo, the width of the frontage and a photograph of the intended position. We can discuss letter depth, colour and lighting.",
+    "detail": [
+      "industry-detail-empire-towers.webp"
+    ]
+  },
+  {
+    "id": "ganesh-procession",
+    "name": "Ganesh procession standees",
+    "category": "Displays",
+    "service": "Personalised merchandise",
+    "type": "Tabletop cut-outs",
+    "cover": "ganesh-procession-standees.webp",
+    "alt": "A tabletop procession of Ganesh, mouse musicians, standards and a purple parasol.",
+    "intro": "A mouse with a drum leads the way. Each musician, flag and figure stands on its own foot so the family can arrange the procession across a shelf or around Ganesh.",
+    "note": "The width and depth of the display determine how far apart the individual figures can stand.",
+    "detail": []
+  },
+  {
+    "id": "sanjeevani-medico",
+    "name": "Sanjeevani Medico",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Exterior identity sign",
+    "cover": "archive-sanjeevani.webp",
+    "alt": "Sanjeevani Medico lettering on a clear panel above planting against a pale stone wall.",
+    "intro": "The stone facade shows through the clear sign panel. Fine black lettering and a single red dot pick out the Sanjeevani Medico name above the planting.",
+    "note": "Share your logo and a photograph of the wall. We can help you choose a panel size, lettering and placement that work with the existing surface.",
+    "detail": [
+      "archive-sanjeevani-layout.webp"
+    ]
+  },
+  {
+    "id": "heritage-figures",
+    "name": "Historical display figures",
+    "category": "3D printing",
+    "service": "3D printing",
+    "type": "Figurines for display",
+    "cover": "heritage-figures-copper.webp",
+    "alt": "Copper-finished standing and mounted display figures on a studio shelf.",
+    "intro": "On the worktable, the silhouettes are easy to compare. A mounted rider reaches out across the space in front of the horse, while the standing figures keep a narrower profile.",
+    "note": "For a set like this, the dimensions of the shelf matter as much as the height of each figure. A single row gives the horses and outstretched arms room to read.",
+    "detail": [
+      "heritage-figures-unpainted.webp"
+    ]
+  },
+  {
+    "id": "floral-nameplate",
+    "name": "A floral nameplate",
+    "category": "Fabrication",
+    "service": "CNC & laser work",
+    "type": "Personalised lettering",
+    "cover": "craft-nameplate.webp",
+    "alt": "An oval, dark wood-tone nameplate with raised white lettering and a white floral border on the studio cutting mat.",
+    "intro": "White lettering and a climbing floral border stand in relief against a dark oval plaque. This workshop photograph shows the finished piece before it left the lab.",
+    "note": "Send the exact wording, preferred script and approximate size. We can help you explore shapes, finishes and lettering that suit the entrance.",
+    "detail": []
+  },
+  {
+    "id": "cummins-history-wall",
+    "name": "The Cummins history wall",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Corporate display graphics",
+    "cover": "industry-detail-cummins-timeline.webp",
+    "alt": "The installed Our Journey history wall with archival photographs and a printed timeline at Cummins in Phaltan.",
+    "intro": "An office wall tells the story of Cummins in India through photographs, dates and short captions. The timeline sits alongside a panel about Phaltan, with a red baseline running beneath both.",
+    "note": "For a history wall, start with your milestones, photographs and the wall dimensions. We can look at the sequence, lettering size and how people will read it in the space.",
+    "detail": []
+  },
+  {
+    "id": "illustrated-keepsake",
+    "name": "An illustrated keepsake frame",
+    "category": "Framing",
+    "service": "Photography & fine art",
+    "type": "Layered shadow box",
+    "cover": "layered-illustrated-couple-frame.webp",
+    "alt": "A framed illustration of a couple beneath a printed, layered arch.",
+    "intro": "The couple stands a little forward of the printed backdrop. A deep frame leaves space between the illustration and the glass, giving the arches and figures room to cast a shadow.",
+    "note": "For a similar frame, bring a reference photograph and the names or date you want to include.",
+    "detail": []
+  },
+  {
+    "id": "butterfly-wall",
+    "name": "The butterfly wall",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Workplace display",
+    "cover": "butterfly-wall-installation.webp",
+    "alt": "A tree and a green strip of grass wrap around a corner beneath a group of raised coloured butterflies.",
+    "intro": "A volunteer programme display turns the corner of a room. Grass runs along the foot of the wall, and colourful butterflies rise through the branches beside the programme text.",
+    "note": "A close look reveals how the colour is built up. Some wings sit proud of the printed branches and cast their own shadows.",
+    "detail": [
+      "butterfly-wall-detail.webp"
+    ]
+  },
+  {
+    "id": "industrial-panel-labels",
+    "name": "Industrial panel labels",
+    "category": "Fabrication",
+    "service": "CNC & laser work",
+    "type": "Equipment identification",
+    "cover": "industry-panel-labels.webp",
+    "alt": "A set of black electrical panel labels with fine white lettering laid out for inspection.",
+    "intro": "At this scale, letter spacing and contrast matter. These black identification plates carry small white text for an assembly line’s electrical panels, with matching labels produced as a set.",
+    "note": "Send the wording for each label, the plate dimensions and the quantities. We can discuss the material, finish and how the labels will be mounted.",
+    "detail": []
+  },
+  {
+    "id": "rkc-bridge-sign",
+    "name": "RKC bridge panels",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Large-format roadside signage",
+    "cover": "rkc-bridge-panel.webp",
+    "alt": "A large roadside panel with a bridge illustration on the left and the white RKC mark on navy on the right.",
+    "intro": "Two roadside panels carry the RKC mark. The first pairs a bridge illustration with white lettering on navy. The second uses an olive panel and a large blue number to draw attention to its environmental message.",
+    "note": "For a roadside display, share the panel dimensions, a photograph of the approach and the message readers need to take in at a glance. Include the approved logo and any illustrations you want to use.",
+    "detail": [
+      "rkc-roadside-flags-panel.webp",
+      "rkc-large-format-printing.webp"
+    ]
+  },
+  {
+    "id": "devotional-panel",
+    "name": "Swami Samarth devotional panel",
+    "category": "Displays",
+    "service": "Signage & graphics",
+    "type": "Decorative lettering",
+    "cover": "red-gold-devotional-panel.webp",
+    "alt": "A red devotional panel with gold-tone Devanagari lettering, an arched inscription and fine linear borders.",
+    "intro": "Gold-tone lettering stands out against the red field. A curved inscription sits above the central name, with fine lines and corner ornaments enclosing the composition.",
+    "note": "The mirror-like finish catches the light differently across each stroke. Keeping the centre open makes the lettering easier to read.",
+    "detail": []
+  },
+  {
+    "id": "workplace-values",
+    "name": "Workplace values lettering",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Lobby graphics",
+    "cover": "workplace-values-lobby.webp",
+    "alt": "Raised red lettering on staggered stone panels in an office reception area.",
+    "intro": "Each value occupies a separate stone panel above the lobby seating. The red letters follow the steps in the stone, with a narrow line of the same colour connecting the panels.",
+    "note": "A photograph taken from the doorway tells us where people first see the lettering and how much of the wall sits behind furniture.",
+    "detail": []
+  },
+  {
+    "id": "wari-placards",
+    "name": "Wari procession placards",
+    "category": "Print",
+    "service": "Signage & graphics",
+    "type": "Marathi campaign graphics",
+    "cover": "marathi-procession-placards.webp",
+    "alt": "A batch of handheld Marathi placards with white handles, printed illustrations and large lettering about equality.",
+    "intro": "Short Marathi messages about equality share space with illustrations drawn from the Wari pilgrimage. Large headlines carry the message above a smaller line of supporting information.",
+    "note": "The workshop photograph shows the boards stacked with their white handles in place, ready to be held above a moving crowd.",
+    "detail": []
+  },
+  {
+    "id": "salon-fascia",
+    "name": "Manisha’s Ladies for You",
+    "category": "Signage",
+    "service": "Signage & graphics",
+    "type": "Bilingual shopfront lettering",
+    "cover": "salon-shop-lettering.webp",
+    "alt": "The white Ladies for You shop fascia with raised red English and Marathi lettering and a black profile illustration.",
+    "intro": "The salon name runs across the fascia in English and Marathi. A black profile at one end and a row of services underneath leave both versions of the name easy to pick out.",
+    "note": "Seen across the frontage, the two scripts share the same red colour while keeping their own letter heights and spacing.",
+    "detail": []
+  }
+]
